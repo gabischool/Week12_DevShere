@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import axios from 'axios';  // Import axios
 import { Link } from 'react-router-dom';
-
-// TODO: Import axios here
-
 import moment from 'moment';
 import { Users, Star, GitBranch, MapPin, Calendar, ExternalLink } from 'lucide-react';
 import '../styles/Home.css';
@@ -12,10 +10,20 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // TODO: Fetch user data from GitHub API using axios and useEffect and set the user state, also handle the loading and error states
-    // API: https://api.github.com/users/YOUR_USERNAME
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const response = await axios.get('https://api.github.com/users/Abdul-zaki');
+        setUser(response.data);
+        setLoading(false);
+      } catch (err) {
+        setError('Error fetching user data');
+        setLoading(false);
+      }
+    };
 
-
+    fetchUserData();
+  }, []);
 
   if (loading) {
     return <div className="loading">Loading profile data...</div>;
@@ -81,26 +89,6 @@ const Home = () => {
                 </div>
               </div>
             </div>
-
-            {(user.company || user.blog) && (
-              <div className="profile-links">
-                {user.company && (
-                  <p className="profile-company">
-                    <span>Company:</span> {user.company}
-                  </p>
-                )}
-                {user.blog && (
-                  <p className="profile-website">
-                    <span>Website:</span> 
-                    <a href={user.blog.startsWith('http') ? user.blog : `https://${user.blog}`} 
-                       target="_blank" 
-                       rel="noopener noreferrer">
-                      {user.blog} <ExternalLink size={14} />
-                    </a>
-                  </p>
-                )}
-              </div>
-            )}
 
             <div className="profile-actions">
               <a 
