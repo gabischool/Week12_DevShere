@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
-
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
 * {
   margin: 0;
   padding: 0;
@@ -7,8 +6,8 @@
 }
 
 :root {
-  --primary-color: #2C3E50;
-  --accent-color: #F39C12;
+  --primary-color: #2c3e50;
+  --accent-color: #f39c12;
   --text-primary: #333333;
   --text-secondary: #666666;
   --bg-light: #f5f7fa;
@@ -19,7 +18,7 @@
 }
 
 body {
-  font-family: 'Roboto', sans-serif;
+  font-family: "Roboto", sans-serif;
   background-color: var(--bg-light);
   color: var(--text-primary);
   line-height: 1.5;
@@ -39,7 +38,12 @@ body {
   padding: 0 1rem;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   color: var(--primary-color);
   margin-bottom: 1rem;
 }
