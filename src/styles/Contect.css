@@ -1,0 +1,79 @@
+
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+ }
+.container {
+    background-color: rgb(219, 228, 228);
+    max-height: 1000vh;
+    max-width: 1200px;
+}
+
+
+
+.dash{
+    text-align: center;
+    /* margin-bottom: 30px; */
+    padding:20px;
+    font-size: 20px ;
+    font-family:Arial, Helvetica, sans-serif;
+    font-weight: 520;
+}
+
+form {
+    margin:0 30px;
+    padding: 0 70px;
+}
+
+input, textarea {
+    border: none;
+    border-radius: 10px;
+    width: 300px;
+    height: 50px;
+    font-size: 16px
+
+}
+
+textarea {
+    height: 100px;
+    margin-top: 50px ;
+    padding:  5px 10px;
+    font-size: 16px;
+    margin-top: 2rem;
+    
+}
+
+.Message {
+    padding: 10px;
+     position: relative;
+     top: -40px; 
+
+}
+
+
+
+
+ .AllLabel, input {
+    margin-top: 20px;
+    padding:  5px 10px;
+     font-size: 16px
+}
+
+
+button {
+    margin-left: 190px;
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+    padding: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: black;
+
+}
+
+button:hover{
+    background-color: #f39c12;
+}
+
