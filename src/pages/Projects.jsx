@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 
 import ProjectCard from '../components/ProjectCard';
 import '../styles/Projects.css';
+import axios from 'axios';
 
 const Projects = () => {
   const [repos, setRepos] = useState([]);
@@ -13,6 +14,34 @@ const Projects = () => {
 
  // TODO: Fetch repositories from GitHub API using axios and useEffect and set the repos state, also handle the loading and error states
  // API: https://api.github.com/users/YOUR_GITHUB_USERNAME/repos?per_page=10&sort=updated
+
+
+ useEffect(() =>{
+
+  const FetchApiRepo = async () => {
+
+    try{
+      axios
+      .get("https://api.github.com/users/AbdiqadirAbdikrin/repos?per_page=10&sort=updated")
+      .then((response) =>{
+        setRepos(response.data)
+        setLoading(false)
+      })
+
+
+    }catch(error) {
+      console.log(error)
+      setLoading(false)
+    }
+
+
+
+  }
+
+  FetchApiRepo ()
+
+
+ },[])
 
 
 
