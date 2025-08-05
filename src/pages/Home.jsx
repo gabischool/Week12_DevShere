@@ -44,23 +44,6 @@ const Home = () => {
 
 
 
-//     useEffect(() => {
-//   const fetchApi = async () => {
-//     try {
-//       setLoading(true);
-//       const response = await axios.get("https://api.github.com/users/abdikadirabdikarin");
-//       setUser(response.data); // ✅ Use response.data
-//       setLoading(false);
-//     } catch (error) {
-//       console.error(error);
-//       setError(error.message); // ✅ Set error state
-//       setLoading(false);
-//     }
-//   };
-
-//   fetchApi();
-// }, []);
-
 
   if (loading) {
     return <div className="loading">Loading profile data...</div>;
