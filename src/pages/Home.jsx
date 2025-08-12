@@ -9,7 +9,7 @@ import '../styles/Home.css';
 const Home = () => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(true);
 
   useEffect(() => {
     axios.get('https://api.github.com/users/mohadaahir')
@@ -17,7 +17,7 @@ const Home = () => {
         setUser(response.data);
         setLoading(false);
       })
-      .catch((err) => {
+      .catch((error) => {
         setError('Failed to fetch user data');
         setLoading(false);
       });
