@@ -1,18 +1,40 @@
-import React, { useState, useEffect } from 'react';
-
+import React, { useState, useEffect, } from 'react';
+import { Link } from 'react-router-dom';
 // TODO: Import axios here
-
-
+import axios from 'axios';
+import { Users, Star, GitBranch, MapPin, Calendar, ExternalLink } from 'lucide-react';
 import ProjectCard from '../components/ProjectCard';
 import '../styles/Projects.css';
 
-const Projects = () => {
-  const [repos, setRepos] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
  // TODO: Fetch repositories from GitHub API using axios and useEffect and set the repos state, also handle the loading and error states
  // API: https://api.github.com/users/YOUR_GITHUB_USERNAME/repos?per_page=10&sort=updated
+
+
+ function Projects() {
+      const [repos, setRepos] = useState([])
+      const [loading, setLoading] = useState(false)
+      const [error, setError] = useState(null)
+      
+      
+      useEffect(() => {
+        const fetchRepos =  async () => {
+          try {
+            setLoading(true);
+            const response = await axios.get("https://api.github.com/users/anshur970/repos?per_page=10&sort=updated")
+            setRepos(response.data)
+            setLoading(false)
+
+          } catch(error) {
+            setError(error)
+            console.log(error)
+          }
+
+        }
+        fetchRepos()
+
+      }, [])
+    
 
 
 

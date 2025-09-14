@@ -1,5 +1,6 @@
 import React from 'react';
 import { Heart, Github } from 'lucide-react';
+
 import '../styles/Footer.css';
 
 const Footer = () => {
@@ -10,7 +11,7 @@ const Footer = () => {
           Built with <Heart size={16} className="heart-icon" /> using React
         </p>
         <a
-          href="https://github.com/duraanali"
+          href="https://github.com/anshur970"
           target="_blank"
           rel="noopener noreferrer"
           className="github-link"
