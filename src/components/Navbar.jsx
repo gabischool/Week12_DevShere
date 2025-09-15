@@ -1,4 +1,5 @@
 import React from 'react';
+import {Link} from "react-router-dom";
 
 // TODO: Import LINK from react router dom components
 import { useLocation } from 'react-router-dom'
@@ -19,9 +20,11 @@ const Navbar = () => {
 
         <ul className="navbar-menu">
           <li className="navbar-item">
+            <Link to="/" >Home</Link>
            {/* TODO: Add the home route here */}
           </li>
           <li className="navbar-item">
+            <Link to="/Projects">Projects</Link>
             {/* TODO: Add the projects route here */}
           </li>
         </ul>

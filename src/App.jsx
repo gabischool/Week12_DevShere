@@ -1,20 +1,28 @@
 import React from 'react';
 import Navbar from './components/Navbar';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Projects from "./pages/Projects";
 
-// TODO: Import react router dom here
+// TODO: Import react router dom here = done
 
 import Footer from './components/Footer';
 import './styles/App.css';
 
 function App() {
   return (
+   
     <Router>
       <div className="app">
-        <Navbar />
+                <Navbar />
         <main className="main-content">
-         {/* TODO: Add react router dom routes here */}
-         
+          <Routes>
+      <Route path="/" element={<Home />} />
+     <Route path="/Projects" element={<Projects />} />
+
+      </Routes>= 
         </main>
+     
         <Footer />
       </div>
     </Router>

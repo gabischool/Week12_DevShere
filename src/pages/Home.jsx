@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import axios from "axios";
 
-// TODO: Import axios here
+// TODO: Import axios here = done
 
 import moment from 'moment';
 import { Users, Star, GitBranch, MapPin, Calendar, ExternalLink } from 'lucide-react';
@@ -13,9 +14,25 @@ const Home = () => {
   const [error, setError] = useState(null);
 
   // TODO: Fetch user data from GitHub API using axios and useEffect and set the user state, also handle the loading and error states
-    // API: https://api.github.com/users/YOUR_USERNAME
+    // API: https://api.github.com/users/safiacodes
 
-
+useEffect (() => {
+  const fetchUser = async () => {
+    try {
+      setLoading(true);
+      await axios
+      .get ("https://api.github.com/users/safiyacodes")
+      .then ((response)=> {
+        setUser(response.data);
+        setLoading(false);
+      });
+    } catch (error){
+      console.log(error);
+      setLoading(false);
+    }
+  };
+  fetchUser();
+},[] );
 
   if (loading) {
     return <div className="loading">Loading profile data...</div>;
