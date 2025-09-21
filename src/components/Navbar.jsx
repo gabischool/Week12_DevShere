@@ -1,7 +1,7 @@
 import React from 'react';
 
 // TODO: Import LINK from react router dom components
-import { useLocation } from 'react-router-dom'
+import { useLocation, Link } from 'react-router-dom'
 
 import { Github } from 'lucide-react';
 import '../styles/Navbar.css';
