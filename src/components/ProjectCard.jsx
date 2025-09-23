@@ -70,6 +70,6 @@ const ProjectCard = ({
       </a>
     </div>
   );
-};
+}
 
 export default ProjectCard;
