@@ -1,10 +1,11 @@
-import React from 'react';
+import React from "react";
+import { Link } from "react-router-dom";
 
 // TODO: Import LINK from react router dom components
-import { useLocation } from 'react-router-dom'
+import { useLocation } from "react-router-dom";
 
-import { Github } from 'lucide-react';
-import '../styles/Navbar.css';
+import { Github } from "lucide-react";
+import "../styles/Navbar.css";
 
 const Navbar = () => {
   const location = useLocation();
@@ -19,10 +20,16 @@ const Navbar = () => {
 
         <ul className="navbar-menu">
           <li className="navbar-item">
-           {/* TODO: Add the home route here */}
+            {/* TODO: Add the home route here */}
+            <Link to="/" className="nav-link">
+              Home
+            </Link>
           </li>
           <li className="navbar-item">
             {/* TODO: Add the projects route here */}
+            <Link to="/projects" className="nav-link">
+              Projects
+            </Link>
           </li>
         </ul>
       </div>
