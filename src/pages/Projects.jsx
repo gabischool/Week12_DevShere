@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 
 // TODO: Import axios here
 
-
+import axios from 'axios'
 import ProjectCard from '../components/ProjectCard';
 import '../styles/Projects.css';
 
@@ -13,7 +13,25 @@ const Projects = () => {
 
  // TODO: Fetch repositories from GitHub API using axios and useEffect and set the repos state, also handle the loading and error states
  // API: https://api.github.com/users/YOUR_GITHUB_USERNAME/repos?per_page=10&sort=updated
-
+const repoApi = "https://api.github.com/users/amiin5377-amo/repos?per_page=10&sort=updated"
+useEffect (() => {
+  const fetchProject = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const Response = await axios.get(repoApi);
+      setRepos(Response.data)
+    }
+    catch (err) {
+        setError('Failed to load meals. Please try again.');
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+  }
+  fetchProject();
+},
+ [])
 
 
   if (loading) {
